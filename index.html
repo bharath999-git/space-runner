@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Space Runner - Shoot & Survive!</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1><span class="rocket-icon">🚀</span> Space Runner</h1>
+            <p class="subtitle">Shoot enemies, avoid black holes, survive!</p>
+        </header>
+
+        <div class="score-container">
+            <div class="score-box">
+                <div class="score-label">Score</div>
+                <div class="score-value" id="score">0</div>
+            </div>
+            <div class="score-box">
+                <div class="score-label"><span class="trophy">🏆</span>High Score</div>
+                <div class="score-value" id="highScore">0</div>
+            </div>
+            <div class="score-box">
+                <div class="score-label">Destroyed</div>
+                <div class="score-value" id="destroyed">0</div>
+            </div>
+        </div>
+
+        <div class="game-wrapper">
+            <canvas id="gameCanvas" width="800" height="600"></canvas>
+            
+            <div id="cooldownBar" class="cooldown-bar">
+                <div id="cooldownFill" class="cooldown-fill"></div>
+            </div>
+            
+            <div id="menuOverlay" class="overlay">
+                <div style="font-size: 4em; margin-bottom: 20px;">🚀</div>
+                <h2>Space Runner</h2>
+                <p>⬅️ ➡️ Arrow Keys or A/D - Move</p>
+                <p>🔫 SPACE - Shoot lasers</p>
+                <p>⏸️ P Key - Pause game</p>
+                <p>💚 Green orbs = Power-ups (+50)</p>
+                <p>🎯 Destroy enemies for bonus points!</p>
+                <p style="color: #fbbf24;">⚠️ Black holes pull you in!</p>
+                <button class="btn" onclick="startGame()">▶️ Start Game</button>
+            </div>
+
+            <div id="pauseOverlay" class="overlay hidden">
+                <div style="font-size: 4em; margin-bottom: 20px;">⏸️</div>
+                <h2>Paused</h2>
+                <button class="btn" onclick="resumeGame()">▶️ Resume</button>
+            </div>
+
+            <div id="gameOverOverlay" class="overlay hidden">
+                <div style="font-size: 4em; margin-bottom: 20px;">💥</div>
+                <h2 style="color: #ef4444;">Game Over!</h2>
+                <p>Final Score: <span id="finalScore" style="color: white; font-weight: bold; font-size: 1.5em;">0</span></p>
+                <p>Enemies Destroyed: <span id="finalDestroyed" style="color: #10b981; font-weight: bold; font-size: 1.3em;">0</span></p>
+                <p id="newHighScoreText" class="new-high-score" style="display: none;">🏆 New High Score! 🏆</p>
+                <button class="btn" onclick="startGame()">🔄 Play Again</button>
+            </div>
+        </div>
+
+        <div class="controls">
+            <p>🎮 Move: Arrow Keys or A/D | Shoot: SPACE | Pause: P</p>
+            <p>💥 Asteroids: 10pts | Enemy UFOs: 25pts | Black Holes: 3 hits = 100pts</p>
+            <p>⚫ Black holes have gravity - fight the pull!</p>
+        </div>
+    </div>
+
+    <script src="js/config.js"></script>
+    <script src="js/render.js"></script>
+    <script src="js/player.js"></script>
+    <script src="js/obstacles.js"></script>
+    <script src="js/game.js"></script>
+</body>
+</html>
